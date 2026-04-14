@@ -388,7 +388,7 @@ async def sign_lookup(word: str):
         }
 
     # Always fingerspell non-filler words - generate SAS URLs for each letter
-    connection_string = "REDACTED_CONNECTION_STRING"
+    connection_string = os.environ.get("AZURE_STORAGE_CONNECTION_STRING", "")
     container_name = "asl-signs"
 
     try:
@@ -407,8 +407,9 @@ async def sign_lookup(word: str):
                 blob_client.get_blob_properties()
 
                 # Generate SAS URL with 24-hour expiry
-                account_name = "signbridgevb"
-                account_key = "REDACTED_KEY"
+                # Extract account name and key from connection string
+                account_name = os.environ.get("AZURE_STORAGE_ACCOUNT_NAME", "signbridgevb")
+                account_key = os.environ.get("AZURE_STORAGE_ACCOUNT_KEY", "")
 
                 sas_token = generate_blob_sas(
                     account_name=account_name,

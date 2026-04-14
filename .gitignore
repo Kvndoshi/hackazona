@@ -4,6 +4,8 @@ extension/dist/
 backend/__pycache__/
 backend/*.pyc
 backend/services.backup/
+backend/.env
+backend/seed_blob.py
 .env
 *.egg-info/
 uv.lock
