@@ -1,0 +1,9 @@
+node_modules/
+extension/node_modules/
+extension/dist/
+backend/__pycache__/
+backend/*.pyc
+backend/services.backup/
+.env
+*.egg-info/
+uv.lock
